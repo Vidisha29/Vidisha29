@@ -168,8 +168,11 @@ class SunflowerCompanion {
   }
 
   _applyPos() {
-    this.el.style.left = `${this.pos.x}px`;
-    this.el.style.top  = `${this.pos.y}px`;
+    // Clear the CSS fallback right/bottom so left/top are unambiguous
+    this.el.style.right  = '';
+    this.el.style.bottom = '';
+    this.el.style.left   = `${this.pos.x}px`;
+    this.el.style.top    = `${this.pos.y}px`;
   }
 
   // ──────────────────────────────────────────────────────────
@@ -323,13 +326,17 @@ class SunflowerCompanion {
   _showMsg(text, duration = 3_000) {
     clearTimeout(this._msgTimer);
     this.bubbleTxt.textContent = text;
-    this.bubble.classList.remove('hidden');
-    // Force reflow to restart CSS transition
+
+    // Ensure it's in the DOM flow (display: block)
+    this.bubble.classList.add('visible');
+    // Force reflow so the opacity transition fires from 0
     void this.bubble.offsetHeight;
     this.bubble.classList.add('show');
 
     this._msgTimer = setTimeout(() => {
       this.bubble.classList.remove('show');
+      // After fade-out, remove from layout
+      setTimeout(() => this.bubble.classList.remove('visible'), 300);
     }, duration);
   }
 
