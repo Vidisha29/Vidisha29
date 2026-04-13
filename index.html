@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sunflower Companion 🌻</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── Simulated workspace background ── -->
+  <div class="workspace" aria-hidden="true">
+    <div class="ws-titlebar">
+      <span class="ws-dot ws-red"></span>
+      <span class="ws-dot ws-yellow"></span>
+      <span class="ws-dot ws-green"></span>
+      <span class="ws-name">my workspace</span>
+    </div>
+    <div class="ws-body">
+      <div class="ws-line ws-long"></div>
+      <div class="ws-line ws-mid"></div>
+      <div class="ws-line ws-short"></div>
+      <div class="ws-line ws-long"></div>
+      <div class="ws-line ws-mid"></div>
+      <div class="ws-spacer"></div>
+      <div class="ws-line ws-short"></div>
+      <div class="ws-line ws-long"></div>
+      <div class="ws-line ws-mid"></div>
+      <div class="ws-line ws-long"></div>
+      <div class="ws-line ws-short"></div>
+    </div>
+  </div>
+
+  <!-- ── Hint label ── -->
+  <div class="hint-label">
+    <span>tap · hold · drag · double-tap</span>
+    <span class="hint-key">W</span> wellness &nbsp;
+    <span class="hint-key">S</span> stretch &nbsp;
+    <span class="hint-key">D</span> talk
+  </div>
+
+  <!-- ════════════════════════════════════════
+       SUNFLOWER COMPANION WIDGET
+       ════════════════════════════════════════ -->
+  <div class="companion" id="companion" role="button" aria-label="Sunflower companion">
+
+    <!-- Message bubble (above flower) -->
+    <div class="bubble" id="bubble">
+      <span id="bubbleText"></span>
+    </div>
+
+    <!-- Flower -->
+    <div class="flower" id="flower">
+
+      <!-- Ambient glow (happy / excited states) -->
+      <div class="flower-glow"></div>
+
+      <!-- 5 petals arranged radially -->
+      <div class="petals-ring" id="petalsRing">
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+      </div>
+
+      <!-- Centre disc with face -->
+      <div class="centre-disc">
+        <div class="face">
+          <div class="eyes-row">
+            <div class="eye" id="eyeL"></div>
+            <div class="eye" id="eyeR"></div>
+          </div>
+          <div class="cheeks-row">
+            <div class="cheek"></div>
+            <div class="cheek"></div>
+          </div>
+          <div class="mouth-shape" id="mouthShape"></div>
+        </div>
+      </div>
+
+      <!-- Arms (visible during stretching) -->
+      <div class="arm arm-left"></div>
+      <div class="arm arm-right"></div>
+
+    </div><!-- /flower -->
+
+    <!-- Legs + feet -->
+    <div class="legs-area">
+      <div class="leg"><div class="foot"></div></div>
+      <div class="leg"><div class="foot"></div></div>
+    </div>
+
+  </div><!-- /companion -->
+
+
+  <!-- ════════════════════════════════════════
+       STRETCH MODAL
+       ════════════════════════════════════════ -->
+  <div class="stretch-modal hidden" id="stretchModal" role="dialog" aria-modal="true" aria-label="Stretch session">
+    <div class="stretch-box">
+
+      <div class="stretch-header">
+        <span class="stretch-title">🌻 stretch time</span>
+        <button class="skip-btn" id="skipBtn">skip</button>
+      </div>
+
+      <div class="stretch-emoji" id="stretchEmoji">🌻</div>
+
+      <p class="stretch-text" id="stretchText">get ready…</p>
+
+      <div class="step-dots" id="stepDots"></div>
+
+    </div>
+  </div>
+
+
+  <!-- ════════════════════════════════════════
+       COMMAND / TALK PANEL
+       ════════════════════════════════════════ -->
+  <div class="cmd-panel hidden" id="cmdPanel">
+    <div class="cmd-inner">
+      <span class="cmd-flower">🌻</span>
+      <input
+        type="text"
+        id="cmdInput"
+        placeholder="tell me something…"
+        autocomplete="off"
+        aria-label="Talk to sunflower"
+      />
+    </div>
+  </div>
+
+
+  <!-- Sparkle particle layer -->
+  <div id="sparkleDust" aria-hidden="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
